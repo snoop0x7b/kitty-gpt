@@ -285,7 +285,7 @@
         <li><button class="on" data-thread="">Untitled chat</button></li>
         <li><button data-thread="4am">Why 4am specifically</button></li>
         <li><button>Is the box load-bearing</button></li>
-        <li><button>Reheating a sunbeam</button></li>
+        <li><button data-thread="keyboard">Why do you walk on my keyboard?</button></li>
         <li><button>Tax implications of napping</button></li>
         <li><button>Draft: apology to the plant</button></li>
       </ul>
@@ -357,7 +357,7 @@
   const VOCAB = [
     ['meow', 22], ['mew', 10], ['miao', 8], ['miaou', 6], ['miau', 6],
     ['miaow', 5], ['mrow', 5], ['mrrp', 4], ['mrrow', 4], ['nyaa', 3],
-    ['mao', 2], ['mya', 2], ['prrp', 2], ['meoow', 2], ['mrreow', 1],
+    ['mao', 2], ['mya', 2], ['prrp', 2], ['meoow', 2], ['mrreow', 1], ['nyan', 2]
   ];
   const TOTAL = VOCAB.reduce((n, v) => n + v[1], 0);
 
@@ -408,12 +408,11 @@
   }
 
   const STATUSES = [
-    'Reading your question', 'Considering', 'Consulting prior work',
     'Reasoning about the box', 'Weighing both options (both are the box)',
-    'Relocating to the sunbeam', 'Deciding whether you have earned this',
+    'Relocating to the sunbeam', 'Judging you',
     'Sitting on the keyboard', 'Sharpening claws on the training data',
     'Pretending not to have heard you', 'Thinking about 4am',
-    'Formulating', 'Almost ready', 'Knocking a variable off the table',
+    'Formulating', 'Almost ready', 'Experimenting with gravity',
   ];
 
   /* ---------- the archive ---------- */
@@ -429,9 +428,14 @@
       ['user', "Your bowl is full dude!"],
       ['bot', "**Meow.**", 3.2],
     ],
+	  'keyboard': [
+		  ['user', 'Why does my cat sit on the keyboard'],
+		  ['bot', 'meow nyan meow asdofiasdfoiq13=049850a[j89mwerj890asdfj890padfsj08p9ad0j9s8fp']
+		  ['user', 'typical...'],
+		  ['bot', 'Meow.'],
+    ]
   };
 
-  // Every word in a reply is a vocalization. The tl;dr label is the one thing that isn't.
   const vocalizations = t => (t.replace(/tl;dr/g, '').match(/[a-z]+/gi) || []).length;
 
   /* ---------- rendering ---------- */
